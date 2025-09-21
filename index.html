@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun YRM!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: url('https://i.imgur.com/4z2X9o3.jpg'); /* Havalı anime karakteri */
+            background-size: cover;
+            background-position: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .container {
+            text-align: center;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        h1 {
+            font-size: 4em;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        h2 {
+            font-size: 2em;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            margin: 20px 0;
+        }
+        p {
+            font-size: 1.2em;
+            color: #fff;
+            max-width: 600px;
+            line-height: 1.5;
+            text-shadow: 0 0 5px #fff;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+            to { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>İyi ki Doğdun YRM!</h1>
+        <h2>VEYTRİX KRAL 👑🦂</h2>
+        <p>İyi ki doğdun krdşm, nice mutlu senelere! Sanaldaki birçok türemenin babası olarak bi yaşını daha tamamladın. Daha uzun ömürlerle iyi ki varsın!</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // Konfeti efekti
+        function launchConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ffd700', '#ffffff']
+            });
+        }
+        // Sayfaya girince konfeti patlat
+        setInterval(launchConfetti, 2000);
+        launchConfetti();
+    </script>
+</body>
+</html>
